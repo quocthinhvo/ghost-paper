@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Monthly Report</title>
+    <!-- Thống nhất sử dụng font Inter chuyên nghiệp -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #3b82f6;
+            --text-main: #334155;
+            --text-light: #64748b;
+        }
+
+        /* Thiết lập trang in A3 Landscape */
+        @page {
+            size: A3 landscape;
+            margin: 25mm 30mm;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            line-height: 1.6;
+            font-size: 10.5pt;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Inter', sans-serif;
+            color: var(--primary);
+            font-weight: 700;
+            break-inside: avoid;
+            margin-top: 1.8em;
+            margin-bottom: 0.8em;
+            line-height: 1.3;
+        }
+
+        /* --- BÌA BÁO CÁO TẠP CHÍ --- */
+        .doc-cover {
+            width: 100%;
+            height: 240mm;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 40mm;
+            break-after: page;
+        }
+
+        .doc-cover h1 {
+            color: white;
+            font-size: 4rem;
+            /* Giảm cỡ chữ xuống để vừa với tiêu đề dài */
+            font-weight: 800;
+            margin: 0;
+            padding: 0 40px;
+            letter-spacing: -2px;
+        }
+
+        .doc-cover p {
+            color: #94a3b8;
+            font-size: 1.5rem;
+            font-weight: 400;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        /* --- BỐ CỤC BÁO CHUẨN (GLOBAL NEWSPAPER LAYOUT) --- */
+        .newspaper-layout {
+            column-count: 4;
+            /* Chạy 4 cột liên tục toàn bộ tài liệu */
+            column-gap: 15mm;
+            column-fill: auto;
+            /* Ngăn chặn trình duyệt tự động dàn mỏng chữ ra các cột ở trang cuối */
+            width: 100%;
+        }
+
+        .article-block {
+            break-inside: auto;
+            /* Cho phép bài bị ngắt giữa trang một cách tự nhiên */
+            margin-bottom: 30px;
+            /* Bài nằm sát nhau, khoảng cách vừa đủ */
+        }
+
+        /* Tiêu đề & nắp bài: Gom chung vào 1 khối không bị cắt lìa */
+        .article-header {
+            break-inside: avoid;
+            break-after: avoid;
+            margin-bottom: 10px;
+            border-top: 4px solid var(--primary);
+            /* Vạch kẻ đen dứt khoát chia bài */
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+
+        .article-block:first-of-type .article-header {
+            margin-top: 0;
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .article-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 8px;
+            margin-top: 0;
+            letter-spacing: -0.5px;
+            color: var(--primary);
+        }
+
+        .article-meta {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* Ảnh bìa bài viết thu gọn vào trong 1 cột */
+        .article-cover {
+            width: 100%;
+            height: 60mm;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        /* NỘI DUNG VĂN BẢN (KHÔNG chia cột riêng nữa, chảy theo cột tổng) */
+        .article-content {
+            text-align: justify;
+        }
+
+        .article-content p {
+            margin-bottom: 1.2em;
+            font-weight: 400;
+        }
+
+        /* Khối figure bọc ảnh không bị cắt ngang trang */
+        .article-content figure {
+            break-inside: avoid;
+            margin: 1.5em 0;
+            padding: 0;
+        }
+
+        /* HÌNH ẢNH VÀ VIDEO TRONG BÀI */
+        .article-content img,
+        .article-content .kg-image-card img,
+        .article-content .kg-gallery-image img,
+        .article-content video {
+            width: 100%;
+            height: auto;
+            max-height: 50mm;
+            object-fit: cover;
+            border-radius: 4px;
+            display: block;
+        }
+
+        /* XÓA BỎ CÁC THẺ UI THỪA (BOOKMARK, FILE DOWNLOAD, VIDEO UI) TRONG BÁO CÁO IN ẤN */
+        .article-content .kg-bookmark-card,
+        .article-content .kg-bookmark-container,
+        .article-content .kg-embed-card,
+        .article-content .kg-file-card,
+        .article-content .kg-video-player-container,
+        .article-content .kg-video-overlay,
+        .article-content .kg-video-card svg {
+            display: none !important;
+        }
+
+        .article-content figcaption {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-align: center;
+            margin-top: 5px;
+            margin-bottom: 1.5em;
+            /* Khoảng cách sau caption */
+            font-weight: 500;
+            display: block;
+        }
+
+        .article-content blockquote {
+            border-left: 4px solid var(--accent);
+            padding-left: 15px;
+            margin: 1.5em 0;
+            background: #f8fafc;
+            padding: 10px 15px;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            color: var(--primary);
+            font-size: 1.05em;
+            font-weight: 500;
+            break-inside: avoid;
+        }
+
+        .article-content ul,
+        .article-content ol {
+            margin-bottom: 1.2em;
+            padding-left: 20px;
+        }
+
+        /* --- MỤC LỤC CÁC BÀI VIẾT --- */
+        .toc-page {
+            break-after: page;
+            margin-bottom: 20mm;
+            padding: 10mm 0;
+            background: transparent;
+            width: 100%;
+            height: auto;
+            min-height: 200mm;
+            box-sizing: border-box;
+            column-span: all;
+        }
+
+        .toc-title {
+            font-size: 2.5rem;
+            color: var(--primary);
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .toc-list {
+            list-style: decimal inside;
+            padding: 0;
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 500;
+            column-count: 2;
+            /* Chia mục lục làm 2 cột */
+            column-gap: 30px;
+        }
+
+        .toc-item {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #cbd5e1;
+            break-inside: avoid;
+        }
+
+        .toc-item-title {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .toc-item-meta {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        /* --- TRANG CẢM ƠN --- */
+        .thank-you-page {
+            break-before: page;
+            /* Ép sang trang mới hoàn toàn */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 240mm;
+            padding: 0 40mm;
+            background: transparent;
+            border-radius: 12px;
+            margin-bottom: 20mm;
+            box-sizing: border-box;
+        }
+
+        .thank-you-content h1 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        .thank-you-content p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: justify;
+            color: var(--text-main);
+        }
+
+        .subscribe-box {
+            margin-top: 40px;
+            padding: 30px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--accent);
+            width: 100%;
+            text-align: center;
+        }
+
+        .subscribe-box h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: var(--accent);
+            font-size: 1.8rem;
+        }
+
+        .subscribe-box p {
+            text-align: center;
+            margin-bottom: 0;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Bìa tài liệu (Nền Động Dựa Trên Open Rate) -->
+    <div class="doc-cover" <%- coverImage ?
+        `style="background-image: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.85)), url('${coverImage}'); background-size: cover; background-position: center;"
+        ` : '' %>>
+        <h1>Tổng hợp bài viết từ thinhvq's corner</h1>
+        <p>Báo Cáo Kì <%= periodName %>
+        </p>
+    </div>
+
+    <!-- MỤC LỤC CÁC BÀI VIẾT -->
+    <% if (posts.length> 0) { %>
+        <div class="toc-page">
+            <h2 class="toc-title">Mục Lục Bài Viết (<%= posts.length %> Bài)</h2>
+            <ol class="toc-list">
+                <% posts.forEach(function(post) { %>
+                    <li class="toc-item">
+                        <span class="toc-item-title">
+                            <%= post.title %>
+                        </span>
+                        <span class="toc-item-meta">
+                            <%= post.author %> &bull; <%= post.publishedAt %>
+                        </span>
+                    </li>
+                    <% }); %>
+            </ol>
+        </div>
+        <% } %>
+
+            <% if (posts.length===0) { %>
+                <div style="text-align: center; margin-top:50mm;">
+                    <h1>Không có bài viết nào trong tháng này.</h1>
+                </div>
+                <% } else { %>
+                    <!-- CONTAINER CHUYÊN DỤNG CHO BÁO CHÍ (CÓ CỘT TỔNG) -->
+                    <main class="newspaper-layout">
+                        <% posts.forEach(function(post) { %>
+                            <article class="article-block">
+                                <!-- HEADER NHỎ GỌN NẰM TRONG 1 CỘT -->
+                                <div class="article-header">
+                                    <div class="article-meta">
+                                        <%= post.publishedAt %> &bull; <%= post.author %>
+                                    </div>
+                                    <h1 class="article-title">
+                                        <%= post.title %>
+                                    </h1>
+                                    <% if (post.featureImage) { %>
+                                        <img src="<%= post.featureImage %>" class="article-cover" alt="Cover">
+                                        <% } %>
+                                </div>
+
+                                <!-- NỘI DUNG CHẢY TỰ NHIÊN XUỐNG DƯỚI -->
+                                <div class="article-content">
+                                    <%- post.html %>
+                                </div>
+                            </article>
+                            <% }); %>
+                    </main>
+                    <% } %>
+
+                        <!-- TRANG CẢM ƠN ÁP CHÓT -->
+                        <div class="thank-you-page">
+                            <div class="thank-you-content">
+                                <h1>Cảm ơn bạn đã đọc</h1>
+                                <p>Chào mừng bạn đến với blog của mình! Mình là Võ Quốc Thịnh, coder trẻ và sáng lập của
+                                    TENSORACT CO.,LTD – một startup công nghệ ra đời từ năm 2022.</p>
+                                <p>Trước đây, viết lách không phải thế mạnh của mình, nên mình cũng khá ngại chia sẻ.
+                                    Nhưng giờ có AI hỗ trợ, mình tự tin hơn trong việc viết và truyền tải câu chuyện của
+                                    mình. Là một founder, mình nhận ra rằng nói và viết về công ty, sản phẩm không chỉ
+                                    giúp mọi người hiểu hơn về những gì mình đang làm, mà còn là một cách marketing miễn
+                                    phí đầy hiệu quả. Quan trọng hơn, nó còn giúp mình hệ thống lại suy nghĩ, chia sẻ
+                                    kinh nghiệm, và kết nối với nhiều người có cùng đam mê.</p>
+                                <p>Nhiều người chọn TikTok để kể câu chuyện của mình. Mình thì chọn blog. Vì mình thích
+                                    sự chậm rãi của chữ nghĩa nơi mình có thể suy ngẫm, diễn đạt sâu sắc hơn, thay vì
+                                    phải chạy theo nhịp điệu nhanh và xu hướng của mạng xã hội. Viết cũng giúp mình rèn
+                                    luyện tư duy rõ ràng, điều mà mình tin là cực kỳ quan trọng với một người làm công
+                                    nghệ.</p>
+                                <p>Mình sẽ viết về hành trình xây dựng startup, những bài học rút ra, công nghệ mình
+                                    đang làm, và cả những góc nhìn cá nhân về ngành.</p>
+                                <p style="text-align: center; font-weight: bold; margin-top: 25px; font-size: 1.35rem;">
+                                    Cảm ơn bạn đã đọc ấn phẩm này, hy vọng bạn sẽ tìm thấy những điều thú vị!</p>
+                            </div>
+
+                            <div class="subscribe-box">
+                                <h2>Đừng bỏ lỡ những bài viết mới nhất!</h2>
+                                <p>Hãy truy cập ngay vào trang chủ <strong>quocthinhvo.dev</strong> và đăng ký làm thành
+                                    viên để nhận email thông báo tự động mỗi khi có bài viết mới nhé!</p>
+                            </div>
+                        </div>
+
+</body>
+
+</html>

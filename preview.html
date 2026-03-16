@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Monthly Report</title>
+    <!-- Thống nhất sử dụng font Inter chuyên nghiệp -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #3b82f6;
+            --text-main: #334155;
+            --text-light: #64748b;
+        }
+
+        /* Thiết lập trang in A3 Landscape */
+        @page {
+            size: A3 landscape;
+            margin: 25mm 30mm;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            line-height: 1.6;
+            font-size: 10.5pt;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Inter', sans-serif;
+            color: var(--primary);
+            font-weight: 700;
+            break-inside: avoid;
+            margin-top: 1.8em;
+            margin-bottom: 0.8em;
+            line-height: 1.3;
+        }
+
+        /* --- BÌA BÁO CÁO TẠP CHÍ --- */
+        .doc-cover {
+            width: 100%;
+            height: 240mm;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 40mm;
+            break-after: page;
+        }
+
+        .doc-cover h1 {
+            color: white;
+            font-size: 4rem;
+            /* Giảm cỡ chữ xuống để vừa với tiêu đề dài */
+            font-weight: 800;
+            margin: 0;
+            padding: 0 40px;
+            letter-spacing: -2px;
+        }
+
+        .doc-cover p {
+            color: #94a3b8;
+            font-size: 1.5rem;
+            font-weight: 400;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        /* --- BỐ CỤC BÁO CHUẨN (GLOBAL NEWSPAPER LAYOUT) --- */
+        .newspaper-layout {
+            column-count: 4;
+            /* Chạy 4 cột liên tục toàn bộ tài liệu */
+            column-gap: 15mm;
+            column-fill: auto;
+            /* Ngăn chặn trình duyệt tự động dàn mỏng chữ ra các cột ở trang cuối */
+            width: 100%;
+        }
+
+        .article-block {
+            break-inside: auto;
+            /* Cho phép bài bị ngắt giữa trang một cách tự nhiên */
+            margin-bottom: 30px;
+            /* Bài nằm sát nhau, khoảng cách vừa đủ */
+        }
+
+        /* Tiêu đề & nắp bài: Gom chung vào 1 khối không bị cắt lìa */
+        .article-header {
+            break-inside: avoid;
+            break-after: avoid;
+            margin-bottom: 10px;
+            border-top: 4px solid var(--primary);
+            /* Vạch kẻ đen dứt khoát chia bài */
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+
+        .article-block:first-of-type .article-header {
+            margin-top: 0;
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .article-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 8px;
+            margin-top: 0;
+            letter-spacing: -0.5px;
+            color: var(--primary);
+        }
+
+        .article-meta {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* Ảnh bìa bài viết thu gọn vào trong 1 cột */
+        .article-cover {
+            width: 100%;
+            height: 60mm;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        /* NỘI DUNG VĂN BẢN (KHÔNG chia cột riêng nữa, chảy theo cột tổng) */
+        .article-content {
+            text-align: justify;
+        }
+
+        .article-content p {
+            margin-bottom: 1.2em;
+            font-weight: 400;
+        }
+
+        /* Khối figure bọc ảnh không bị cắt ngang trang */
+        .article-content figure {
+            break-inside: avoid;
+            margin: 1.5em 0;
+            padding: 0;
+        }
+
+        /* HÌNH ẢNH VÀ VIDEO TRONG BÀI */
+        .article-content img,
+        .article-content .kg-image-card img,
+        .article-content .kg-gallery-image img,
+        .article-content video {
+            width: 100%;
+            height: auto;
+            max-height: 50mm;
+            object-fit: cover;
+            border-radius: 4px;
+            display: block;
+        }
+
+        /* XÓA BỎ CÁC THẺ UI THỪA (BOOKMARK, FILE DOWNLOAD, VIDEO UI) TRONG BÁO CÁO IN ẤN */
+        .article-content .kg-bookmark-card,
+        .article-content .kg-bookmark-container,
+        .article-content .kg-embed-card,
+        .article-content .kg-file-card,
+        .article-content .kg-video-player-container,
+        .article-content .kg-video-overlay,
+        .article-content .kg-video-card svg {
+            display: none !important;
+        }
+
+        .article-content figcaption {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-align: center;
+            margin-top: 5px;
+            margin-bottom: 1.5em;
+            /* Khoảng cách sau caption */
+            font-weight: 500;
+            display: block;
+        }
+
+        .article-content blockquote {
+            border-left: 4px solid var(--accent);
+            padding-left: 15px;
+            margin: 1.5em 0;
+            background: #f8fafc;
+            padding: 10px 15px;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            color: var(--primary);
+            font-size: 1.05em;
+            font-weight: 500;
+            break-inside: avoid;
+        }
+
+        .article-content ul,
+        .article-content ol {
+            margin-bottom: 1.2em;
+            padding-left: 20px;
+        }
+
+        /* --- MỤC LỤC CÁC BÀI VIẾT --- */
+        .toc-page {
+            break-after: page;
+            margin-bottom: 20mm;
+            padding: 10mm 0;
+            background: transparent;
+            width: 100%;
+            height: auto;
+            min-height: 200mm;
+            box-sizing: border-box;
+            column-span: all;
+        }
+
+        .toc-title {
+            font-size: 2.5rem;
+            color: var(--primary);
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .toc-list {
+            list-style: decimal inside;
+            padding: 0;
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 500;
+            column-count: 2;
+            /* Chia mục lục làm 2 cột */
+            column-gap: 30px;
+        }
+
+        .toc-item {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #cbd5e1;
+            break-inside: avoid;
+        }
+
+        .toc-item-title {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .toc-item-meta {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        /* --- TRANG CẢM ƠN --- */
+        .thank-you-page {
+            break-before: page;
+            /* Ép sang trang mới hoàn toàn */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 240mm;
+            padding: 0 40mm;
+            background: transparent;
+            border-radius: 12px;
+            margin-bottom: 20mm;
+            box-sizing: border-box;
+        }
+
+        .thank-you-content h1 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        .thank-you-content p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: justify;
+            color: var(--text-main);
+        }
+
+        .subscribe-box {
+            margin-top: 40px;
+            padding: 30px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--accent);
+            width: 100%;
+            text-align: center;
+        }
+
+        .subscribe-box h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: var(--accent);
+            font-size: 1.8rem;
+        }
+
+        .subscribe-box p {
+            text-align: center;
+            margin-bottom: 0;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Bìa tài liệu (Nền Động Dựa Trên Open Rate) -->
+    <div class="doc-cover" style="background-image: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.85)), url('https://images.unsplash.com/photo-1597311280719-b6bb2ca37f62?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc3M3wwfDF8c2VhcmNofDF8fGNvbSUyMHRhbXxlbnwwfHx8fDE3NzI3MTIxMzV8MA&ixlib=rb-4.1.0&q=80&w=2000'); background-size: cover; background-position: center;"
+        >
+        <h1>Tổng hợp bài viết từ thinhvq's corner</h1>
+        <p>Báo Cáo Kì Tháng 03/2026
+        </p>
+    </div>
+
+    <!-- MỤC LỤC CÁC BÀI VIẾT -->
+    
+        <div class="toc-page">
+            <h2 class="toc-title">Mục Lục Bài Viết (7 Bài)</h2>
+            <ol class="toc-list">
+                
+                    <li class="toc-item">
+                        <span class="toc-item-title">
+                            Dự đoán tương lai với AI MiroFish
+                        </span>
+                        <span class="toc-item-meta">
+                            Thịnh Võ Quốc &bull; 16/03/2026
+                        </span>
+                    </li>
+                    
+                    <li class="toc-item">
+                        <span class="toc-item-title">
+                            Con hổ và luật rừng
+                        </span>
+                        <span class="toc-item-meta">
+                            Thịnh Võ Quốc &bull; 09/03/2026
+                        </span>
+                    </li>
+                    
+                    <li class="toc-item">
+                        <span class="toc-item-title">
+                            Chuyện dĩa cơm lên giá
+                        </span>
+                        <span class="toc-item-meta">
+                            Thịnh Võ Quốc &bull; 05/03/2026
+                        </span>
+                    </li>
+                    
+                    <li class="toc-item">
+                        <span class="toc-item-title">
+                            FFmpeg, Meta và câu chuyện big corp hỗ trợ opensource
+                        </span>
+                        <span class="toc-item-meta">
+                            Thịnh Võ Quốc &bull; 04/03/2026
+                        </span>
+                    </li>
+                    
+                    <li class="toc-item">
+                        <span class="toc-item-title">
+                            AI đập đi xây lại Next.js
+                        </span>
+                        <span class="toc-item-meta">
+                            Thịnh Võ Quốc &bull; 03/03/2026
+                        </span>
+                    </li>
+                    
+                    <li class="toc-item">
+                        <span class="toc-item-title">
+                            Sự xói mòn tính mở của hệ điều hành Android và rủi ro từ sự kiểm soát tập trung
+                        </span>
+                        <span class="toc-item-meta">
+                            Thịnh Võ Quốc &bull; 02/03/2026
+                        </span>
+                    </li>
+                    
+                    <li class="toc-item">
+                        <span class="toc-item-title">
+                            Câu chuyện của AI và COBOL
+                        </span>
+                        <span class="toc-item-meta">
+                            Thịnh Võ Quốc &bull; 01/03/2026
+                        </span>
+                    </li>
+                    
+            </ol>
+        </div>
+        
+
+            
+                    <!-- CONTAINER CHUYÊN DỤNG CHO BÁO CHÍ (CÓ CỘT TỔNG) -->
+                    <main class="newspaper-layout">
+                        
+                            <article class="article-block">
+                                <!-- HEADER NHỎ GỌN NẰM TRONG 1 CỘT -->
+                                <div class="article-header">
+                                    <div class="article-meta">
+                                        16/03/2026 &bull; Thịnh Võ Quốc
+                                    </div>
+                                    <h1 class="article-title">
+                                        Dự đoán tương lai với AI MiroFish
+                                    </h1>
+                                    
+                                        <img src="https://images.unsplash.com/photo-1617398759584-bb7c6be1bf3c?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wxMTc3M3wwfDF8c2VhcmNofDN8fGRvbWlub3xlbnwwfHx8fDE3NzM2MzkxOTd8MA&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=2000" class="article-cover" alt="Cover">
+                                        
+                                </div>
+
+                                <!-- NỘI DUNG CHẢY TỰ NHIÊN XUỐNG DƯỚI -->
+                                <div class="article-content">
+                                    <p>"Với một chữ nếu, người ta có thể nhét cả Paris vào một cái chai". Chúng ta hay dùng câu này để nói về những giả thuyết viển vông. Nhưng nhìn vào dự án MiroFish gần đây, tôi thấy cái chai này bắt đầu có thiệt.</p><figure class="kg-card kg-bookmark-card kg-card-hascaption"><a class="kg-bookmark-container" href="https://github.com/666ghj/MiroFish/"><div class="kg-bookmark-content"><div class="kg-bookmark-title">GitHub - 666ghj/MiroFish: A Simple and Universal Swarm Intelligence Engine, Predicting Anything. 简洁通用的群体智能引擎，预测万物</div><div class="kg-bookmark-description">A Simple and Universal Swarm Intelligence Engine, Predicting Anything. 简洁通用的群体智能引擎，预测万物 - 666ghj/MiroFish</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://quocthinhvo.dev/content/images/icon/pinned-octocat-093da3e6fa40-1.svg" alt=""><span class="kg-bookmark-author">GitHub</span><span class="kg-bookmark-publisher">666ghj</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://quocthinhvo.dev/content/images/thumbnail/1d2666e4-67da-4bb7-bd85-60d49f5d3e10" alt="" onerror="this.style.display = 'none'"></div></a><figcaption><p><span style="white-space: pre-wrap;">Tìm hiểu thêm thông tin về dự án tại đây.</span></p></figcaption></figure><p>Đối với sinh viên ngành Khoa học máy tính, việc AI có thể dự đoán không phải là chuyện quá xa lạ. Thậm chí bài tập nhập môn còn là bài dự đoán giá nhà. Mở rộng hơn là những bài dự đoán khác như: dự đoán thị trường chứng khoán... Nói nôm na thì những dự đoán này hoạt động bằng cách máy tính sẽ tìm ra trọng số cho một công thức nào đó, sau đó thay các giá trị thực tế vào rồi đưa ra con số dự đoán. Có thể có nhiều phương pháp khác nhau nhưng tổng quan là như vậy.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://quocthinhvo.dev/content/images/2026/03/image-5.png" class="kg-image" alt="" loading="eager" width="511" height="398"><figcaption><a href="https://www.ris-ai.com/house-price-prediction-using-linear-regression/" rel="noreferrer"><span style="white-space: pre-wrap;">Nguồn hình</span></a></figcaption></figure><p>Tuy nhiên MiroFish không phải AI dự đoán kiểu truyền thống. Nó là một swarm intelligence. Thay vì dự đoán bằng những phương trình toán học. Microfish tạo ra hàng ngàn AI agents có tính cách, có ký ức và có cả định kiến riêng. Những agents này không đứng yên, chúng lao vào tranh luận, thuyết phục, lập phe phái và thay đổi quan điểm y như cách con người chúng ta vẫn làm mỗi khi có một tin tức mới hay một chính sách vừa ban hành.</p><p>Điểm bá đạo của MiroFish nằm ở chỗ nó bắt được những thứ mà các mô hình truyền thống thường bỏ qua: hiệu ứng đám đông. Một chính sách hay một chiến dịch marketing đôi khi thất bại vì hiệu ứng dây chuyền. MiroFish cho phép bạn đứng ở góc nhìn của Chúa - ý tôi là kiểu đứng ở vị trí trên cao, xem xét toàn bộ chuyển biến, đưa một biến số vào thế giới ảo này và quan sát xem các agents phản ứng ra sao. </p><p>Để làm được điều đó, nó sử dụng một dàn công nghệ khá khủng bên dưới. Đầu tiên là <a href="https://github.com/microsoft/graphrag" rel="noreferrer">GraphRAG </a>để xây dựng một đồ thị tri thức cực kỳ chi tiết. Sau đó, nó dùng Zep Cloud để tạo cho mỗi agent một bộ nhớ dài hạn, giúp chúng không bị ngáo mà biết rút kinh nghiệm từ những vòng mô phỏng trước. Toàn bộ kịch bản này chạy trên engine <a href="https://github.com/camel-ai/oasis" rel="noreferrer">OASIS</a>, có khả năng vận hành cả triệu agent tương tác cùng lúc trên những môi trường giả lập giống hệt Twitter hay Reddit.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://quocthinhvo.dev/content/images/2026/03/image-2.png" class="kg-image" alt="" loading="eager" width="1695" height="855"  sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Hình chụp từ DeepWiki của MiroFish.</span></figcaption></figure><p>Áp dụng vào thực tế, đây sẽ là một vũ khí chiến lược cho doanh nghiệp. Trước khi tung ra một chiến dịch lớn hay thay đổi giá sản phẩm, thay vì ngồi đoán già đoán non, bạn có thể ném nó vào sandbox của MiroFish để xem hàng ngàn khách hàng AI cãi lộn và phản ứng thế nào. Nếu tụi nó tẩy chay trong thế giới ảo, bạn vẫn còn kịp để sửa sai mà không mất một đồng nào ở đời thực. </p><p>Ở tầm vĩ mô hơn như quản lý đất nước, AI dự báo chính là cứu cánh cho những nhà hoạch định chính sách. Một dự thảo luật về thuế hay quy hoạch đô thị có thể được chạy thử để nhìn thấy trước những phản ứng dư luận hoặc các nguy cơ bất ổn. Nó giúp chính phủ bớt đi những quyết định gây sốc và tìm được tiếng nói chung với người dân thông qua hàng vạn lần mô phỏng trước khi ban hành chính thức.</p><p>Đặc biệt, tôi thấy một use case cực kỳ thực tế cho anh em startup là chuyện có nên gọi vốn lúc này hay không. Thường thì các founder hay đứng trước lựa chọn: Gọi ngay bây giờ để có tiền nhưng bị ép giá, hay chờ thêm 6 tháng để có traction tốt hơn nhưng lại đối mặt với rủi ro hết tiền? Với MiroFish, bạn có thể quăng cái pitch deck và dữ liệu thị trường vào. Nó sẽ giả lập hàng ngàn AI VCs và các AI Competitors để xem: nếu bạn gọi vốn lúc này, đối thủ sẽ phản ứng ra sao? Vòng gọi vốn của bạn có bị hố về định giá không? Thậm chí, nó có thể diễn tập kịch bản: bạn dành 3 tháng đi gọi vốn và bỏ bê sản phẩm thì thị trường sẽ như thế nào. Việc nhìn thấy trước kết quả của 1000 kịch bản gọi vốn khác nhau giúp founder không còn phải hên xui mà có thể chọn đúng thời điểm vàng để ký term sheet.</p><p>Cá nhân tôi cảm thấy cực kỳ phấn khích với công cụ này. Không chỉ là chuyện tiền bạc hay chính sách khô khan, điều khiến tôi hào hứng nhất là khả năng dùng MiroFish để test những giả lập lịch sử thú vị. Sẽ ra sao nếu một vị tướng trong quá khứ đưa ra quyết định khác vào phút chót? Hay một cuộc hành quân diễn ra theo một kịch bản trái ngược?</p><p>Sự xuất hiện của MiroFish đánh dấu một bước ngoặt quan trọng: AI đang đưa con người thoát khỏi sự bất định. Chúng ta không còn phải đặt cược vận mệnh vào may rủi hay trực giác mơ hồ, mà có thể trực tiếp quan sát và thử nghiệm mọi khả năng bên trong một sandbox. Khi mọi kịch bản đều được diễn tập kỹ lưỡng trước khi bắt đầu.</p>
+                                </div>
+                            </article>
+                            
+                            <article class="article-block">
+                                <!-- HEADER NHỎ GỌN NẰM TRONG 1 CỘT -->
+                                <div class="article-header">
+                                    <div class="article-meta">
+                                        09/03/2026 &bull; Thịnh Võ Quốc
+                                    </div>
+                                    <h1 class="article-title">
+                                        Con hổ và luật rừng
+                                    </h1>
+                                    
+                                        <img src="https://quocthinhvo.dev/content/images/2026/03/Gemini_Generated_Image_emco85emco85emco.png" class="article-cover" alt="Cover">
+                                        
+                                </div>
+
+                                <!-- NỘI DUNG CHẢY TỰ NHIÊN XUỐNG DƯỚI -->
+                                <div class="article-content">
+                                    <p>Ngày xửa ngày xưa, trong một khu rừng rậm rạp có một bãi đất trống, nơi các loài thú nhỏ thường tụ tập để chơi đá banh da. Trong khu rừng đó, uy quyền nhất là một con Hổ. Nó không chỉ to lớn, sức dài vai rộng mà còn nổi tiếng bặm trợn, khiến muông thú vừa nhìn thấy đã bạt vía kinh hồn.</p><p>Một buổi chiều, khi đám thú đang loay hoay chia đội, Hổ bước ra. Nó nhìn trái banh da, rồi nhìn đám lợn rừng, hươu, nai đang run rẩy. Hổ dõng dạc tuyên bố: </p><p>– Để đảm bảo công bằng cho trò chơi, ta sẽ đứng ra làm trọng tài. </p><p>Nói rồi, nó lấy một cái còi bằng vỏ ốc đeo vào cổ. Đám thú nhỏ nhìn nhau, tuy không muốn nhưng đành gật đầu ưng thuận. Không ai dám lên tiếng vì Hổ giữ trái bóng. Vì Hổ có cái còi. Và vì Hổ có vuốt nhọn.</p><p>Thế nhưng, trận đấu chỉ vừa bắt đầu được một lát, khi tiếng còi vừa cất lên được vài lần, Hổ bỗng nảy ra ý định khác. Nó gầm lên một tiếng vang động cả khu rừng: </p><p>– Ta đổi ý rồi! Đứng ngoài xem thật tẻ nhạt. Từ giờ, ta sẽ vừa đá, vừa làm luôn trọng tài cho tiện! </p><p>Một lần nữa, muông thú lại cúi đầu vâng lời. Nỗi sợ hãi cái vuốt sắc của Hổ đã khóa chặt miệng chúng lại.</p><p>Cuộc chơi diễn ra đúng như kịch bản mà ai cũng có thể đoán trước. Mỗi khi Hổ dẫn banh, chỉ cần một chú hươu hay nai nào vô tình chạm nhẹ vào bộ lông vằn của nó, tiếng còi vỏ ốc lập tức vang lên dồn dập, báo hiệu lỗi phạt. Ngược lại, khi Hổ cậy sức lồng lộn húc ngã lợn rừng, giẫm lên chân thỏ để cướp banh thì cái còi trên cổ nó hoàn toàn câm lặng.</p><p>Đám thú còn lại đứng ngơ ngác trên sân, lòng đầy uất ức nhưng không đứa nào dám cự cãi nửa lời. Chúng thừa biết kẻ mạnh nhất đang nắm giữ luật lệ. Hổ nó có quyền đuổi bất cứ kẻ nào ra khỏi bãi đất nếu dám thắc mắc về luật chơi do chính nó đặt ra.</p><p>Nhìn thấy quyền lực tuyệt đối của Hổ, một vài kẻ khôn lanh như Cáo và Chồn bắt đầu nảy ra ý đồ xấu. Thay vì tập trung đá, tụi này chỉ lo chạy theo tung hô, che chắn và dọn đường cho Hổ ghi bàn. Kết thúc trận đấu, đội của Hổ dĩ nhiên thắng đậm, tỉ số chênh lệch đến mức nực cười.</p><p>Ngay khi tiếng còi mãn cuộc vang lên, lũ Cáo và Chồn vội vàng chạy đi hái những chùm quả mọng nhất, ngon nhất đem lại tận nơi đưa bằng hai tay, vừa dâng vừa cười nịnh bợ. Chúng hy vọng rằng sự cung phụng này sẽ khiến Hổ nương tay trong trận ngày mai, hoặc tiếp tục thổi còi có lợi cho phe chúng.</p><p>Tuy nhiên, một bộ phận những con thú khác như Nhím, Thỏ và Sóc bắt đầu lộ rõ sự bất mãn. Chúng nhận ra rằng dù có chạy mệt nhoài, có nỗ lực đến kiệt sức, kết quả của trò chơi cũng đã được định đoạt từ trước khi banh lăn. Những đôi chân vốn đầy nhiệt huyết dần chậm lại, rồi dừng hẳn. Không một lời cãi vã hay phản kháng, vài con thú lặng lẽ rời khỏi bãi đất khi trận đấu vẫn chưa kết thúc. Tụi nó hiểu rằng chẳng ích gì khi cố gắng trong một trò chơi mà kẻ cầm còi cũng là kẻ ghi bàn, và xung quanh là những kẻ sẵn sàng đánh đổi sự công bằng lấy vài quả mọng lo lót.</p><p>Trận đấu cứ thế thưa thớt dần. Những con thú ra đi không ngoảnh lại. Chúng tụ tập ở một góc rừng khác, yên tĩnh hơn, bắt đầu bàn nhau về việc tự làm một trái banh mới và tìm một bãi đất khác để chơi. Bãi đất cũ giờ chỉ còn lại Hổ và đám đệ tử xu nịnh đang loay hoay tự đá với nhau – một trận đấu tẻ nhạt.</p>
+                                </div>
+                            </article>
+                            
+                            <article class="article-block">
+                                <!-- HEADER NHỎ GỌN NẰM TRONG 1 CỘT -->
+                                <div class="article-header">
+                                    <div class="article-meta">
+                                        05/03/2026 &bull; Thịnh Võ Quốc
+                                    </div>
+                                    <h1 class="article-title">
+                                        Chuyện dĩa cơm lên giá
+                                    </h1>
+                                    
+                                        <img src="https://images.unsplash.com/photo-1597311280719-b6bb2ca37f62?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wxMTc3M3wwfDF8c2VhcmNofDF8fGNvbSUyMHRhbXxlbnwwfHx8fDE3NzI3MTIxMzV8MA&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=2000" class="article-cover" alt="Cover">
+                                        
+                                </div>
+
+                                <!-- NỘI DUNG CHẢY TỰ NHIÊN XUỐNG DƯỚI -->
+                                <div class="article-content">
+                                    <p>Khi trở lại Sài Gòn sau Tết, tôi đã bị sốc khi nhìn bảng giá tại các quán cơm. Tôi sống ở quận 9, một nơi vốn được coi là có mức chi phí dễ thở hơn trung tâm thì giá một phần cơm bình dân đã đồng loạt tăng từ 35.000 VNĐ lên 40.000 VNĐ. Con số 5.000 VNĐ nghe có vẻ nhỏ, nhưng nếu đặt nó vào hệ quy chiếu của những người lao động hay sinh viên, chúng ta sẽ thấy một thực tế khắc nghiệt. Hiện nay, lương làm thêm của một sinh viên trung bình rơi vào khoảng 20.000 đến 22.000 VNĐ mỗi giờ, điều này đồng nghĩa với việc để có được một bữa cơm, một bạn trẻ phải đánh đổi bằng 2 giờ lao động.</p><p>Việc tăng giá này là kết quả của một chuỗi áp lực tích tụ từ nhiều phía lên các hộ kinh doanh cá thể. Theo tôi thấy, nguyên  nhân đầu tiên là sự chuyển đổi trong chính sách quản lý thuế. Việc chuyển từ thu thuế khoán cố định sang thu thuế dựa trên doanh thu đã buộc các chủ quán phải minh bạch hóa dòng tiền và đẩy phần nghĩa vụ thuế tăng thêm này vào giá thành sản phẩm để duy trì mức lợi nhuận. Bên cạnh đó, lạm phát vẫn âm thầm càn quét qua mặt hàng hàng thực phẩm và nhiên liệu. Giá xăng, dầu và đặc biệt là giá gas công nghiệp liên tục biến động theo chiều hướng tăng, kéo theo chuỗi cung ứng nguyên liệu từ các chợ đầu mối về đến các quán đều đội chi phí. Trong khi đó, một thực tại đáng buồn là mức lương cơ bản và thu nhập thực tế của đa số người lao động vẫn duy trì ở mức cũ, tạo thành một gọng kìm bóp nghẹt túi tiền của những người ở tầng lớp bình dân.</p><p>Trên các mặt báo và bản tin kinh tế, chúng ta vẫn thường thấy những con số lạc quan về tăng trưởng GDP, về chỉ số niềm tin tiêu dùng hay sự phục hồi mạnh mẽ của nền kinh tế sau đại dịch. Tuy nhiên, dường như có một khoảng cách xa vời giữa những biểu đồ tăng trưởng xanh màu trên báo chí và dĩa cơm tại các quán ven đường. Nghịch lý này cho thấy sự lệch pha, nơi mà các chỉ số vĩ mô tốt đẹp không đồng nghĩa với việc áp lực mưu sinh của người dân được giảm nhẹ.</p><p>Theo quan điểm của tôi, một nền kinh tế thực sự bền vững phải là một nền kinh tế mà ở đó người lao động có thể chi trả cho các nhu cầu cơ bản bằng giá cả hợp lý. Khi cái giá của một bữa cơm bình dân bắt đầu tương đương với 2 giờ làm việc, đó là dấu hiệu cho thấy sự mất cân bằng. Chúng ta không thể đơn thuần trách các chủ quán cơm, bởi bản thân họ cũng là những nạn nhân. Vấn đề nằm ở sự điều tiết vĩ mô và tính thực tế của các chính sách an sinh xã hội. Nếu không có những biện pháp kiểm soát lạm phát hiệu quả và các chính sách thiết thực, dĩa cơm 40.000 VNĐ hôm nay có thể chỉ là khởi đầu của một làn sóng bão giá mới, khiến khoảng cách giàu nghèo ngày càng nới rộng và cuộc sống của những người ở tầng dưới xã hội ngày càng trở nên chật vật hơn .</p>
+                                </div>
+                            </article>
+                            
+                            <article class="article-block">
+                                <!-- HEADER NHỎ GỌN NẰM TRONG 1 CỘT -->
+                                <div class="article-header">
+                                    <div class="article-meta">
+                                        04/03/2026 &bull; Thịnh Võ Quốc
+                                    </div>
+                                    <h1 class="article-title">
+                                        FFmpeg, Meta và câu chuyện big corp hỗ trợ opensource
+                                    </h1>
+                                    
+                                        <img src="https://images.unsplash.com/photo-1582072291448-5db861a71699?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wxMTc3M3wwfDF8c2VhcmNofDl8fHZpZGVvJTIwZW5jb2RlfGVufDB8fHx8MTc3MjYyMTA2NHww&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=2000" class="article-cover" alt="Cover">
+                                        
+                                </div>
+
+                                <!-- NỘI DUNG CHẢY TỰ NHIÊN XUỐNG DƯỚI -->
+                                <div class="article-content">
+                                    <p>Tôi vừa đọc được một bài chia sẻ rất hay từ đội ngũ kỹ sư của Meta về cách họ vận hành FFmpeg ở quy mô lớn. Thực sự, khi viết những dòng này, tôi muốn dành một sự tri ân sâu sắc đến dự án FFmpeg. Tại Ecombox, chúng tôi cũng đang sử dụng FFmpeg để xử lý và encode toàn bộ video của hệ thống. Nếu không có bộ thư viện mã nguồn mở này, chi phí và thời gian để xây dựng một giải pháp xử lý media từ con số 0 sẽ là một rào cản không tưởng đối với những dự án như chúng tôi.</p><p>Câu chuyện của FFmpeg không chỉ là câu chuyện về kỹ thuật, mà còn là minh chứng rõ nét nhất cho mối quan hệ cộng sinh giữa các dự án mã nguồn mở và các tập đoàn công nghệ hàng đầu thế giới.</p><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://engineering.fb.com/2026/03/02/video-engineering/ffmpeg-at-meta-media-processing-at-scale/"><div class="kg-bookmark-content"><div class="kg-bookmark-title">FFmpeg at Meta: Media Processing at Scale</div><div class="kg-bookmark-description">FFmpeg is truly a multi-tool for media processing. As an industry-standard tool it supports a wide variety of audio and video codecs and container formats. It can also orchestrate complex chains of…</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://quocthinhvo.dev/content/images/icon/favicon-38.ico" alt=""><span class="kg-bookmark-author">Engineering at Meta</span><span class="kg-bookmark-publisher">Wes Castro</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://quocthinhvo.dev/content/images/thumbnail/FFmpeg-at-Meta-hero_2.png" alt="" onerror="this.style.display = 'none'"></div></a></figure><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://quocthinhvo.dev/the-open-nation/"><div class="kg-bookmark-content"><div class="kg-bookmark-title">The Open Nation</div><div class="kg-bookmark-description">Cũng lâu rồi tôi không viết bài trong chủ đề Góc nhìn. Lần này, tôi muốn chia sẻ vài suy nghĩ cá nhân: mã nguồn mở không chỉ là một khái niệm kỹ thuật, mà là nền tảng để một quốc gia trở nên vững mạnh về công nghệ. Chúng</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://quocthinhvo.dev/content/images/icon/favicon-39.ico" alt=""><span class="kg-bookmark-author">thinhvq's corner</span><span class="kg-bookmark-publisher">Thịnh Võ Quốc</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://quocthinhvo.dev/content/images/thumbnail/photo-1627399270231-7d36245355a9-3" alt="" onerror="this.style.display = 'none'"></div></a></figure><p>Tại Meta, họ đang vận hành một trong những hệ thống xử lý video phức tạp nhất hành tinh mang tên Media Processing Service (MPS) dựa trên nền tảng FFmpeg. Với Meta, FFmpeg giúp hàng tỷ video trên Facebook, Instagram và WhatsApp tiếp cận người dùng mỗi ngày.</p><p>Thay vì xây dựng một giải pháp đóng, Meta chọn FFmpeg với lý do rất đơn giản: FFmpeg có độ phủ lớn, hỗ trợ hầu hết các định dạng video và có một cộng đồng  suốt hơn 20 năm. Tuy nhiên, ở quy mô của Meta, việc chỉ sử dụng bản gốc là chưa đủ. Họ đã thực hiện những cải tiến kỹ thuật mà từ đó, toàn bộ cộng đồng được hưởng lợi.</p><ul><li><strong>Tối ưu hóa hiệu suất AV1:</strong> Họ đã đóng góp các đoạn mã tối ưu hóa giúp FFmpeg xử lý AV1 nhanh hơn, hiệu quả hơn, giúp giảm băng thông internet mà vẫn giữ được chất lượng video cao.</li><li><strong>Tích hợp tăng tốc phần cứng (Hardware Acceleration):</strong> Để xử lý video ở quy mô tỷ lượt xem, Meta không thể chỉ dùng CPU. Họ đã viết lại để tương thích với các chip chuyên dụng. </li><li><strong>Vá lỗi Edge Cases:</strong> Với khối lượng dữ liệu khổng lồ, Meta phát hiện ra những lỗi cực kỳ hiếm gặp liên quan đến metadata hoặc bitstream filters mà một người dùng thông thường có lẽ cả đời không gặp phải. Các bản vá này sau khi được Meta đóng góp đã giúp FFmpeg trở nên ổn định và bảo mật hơn rất nhiều cho tất cả chúng ta.</li></ul><p>Tôi viết bài này trước hết là để cảm ơn đội ngũ phát triển FFmpeg vì một công cụ quá tuyệt vời. Thứ hai là để ghi nhận nỗ lực của những kỹ sư tại các tập đoàn lớn như Meta.</p><p>Nhìn từ câu chuyện cộng sinh giữa Meta và FFmpeg, tôi không khỏi suy nghĩ về thực trạng tại thị trường Việt Nam. Hiện nay, chúng ta đã có những tập đoàn công nghệ lớn với tiềm lực tài chính và đội ngũ kỹ sư không hề thua kém. Phần lớn các dự án tại Việt Nam cũng đang chạy dựa trên nền tảng của các dự án opensource. Tuy nhiên, chúng ta vẫn đang dừng lại ở vai trò là những người sử dụng tận tụy hơn là những người đóng góp.</p><p>Tôi hy vọng rằng trong tương lai gần, các công ty lớn tại Việt Nam sẽ sớm có được tinh thần này. Việc đóng góp không chỉ đơn thuần là hành động tử tế, mà là một chiến lược khẳng định vị thế công nghệ. Khi một doanh nghiệp Việt Nam đóng góp được những bản vá lỗi quan trọng hay tối ưu hóa được cho những dự án như FFmpeg, Kubernetes hay Linux, đó là lúc chúng ta thực sự ghi tên mình lên bản đồ di sản công nghệ thế giới.</p>
+                                </div>
+                            </article>
+                            
+                            <article class="article-block">
+                                <!-- HEADER NHỎ GỌN NẰM TRONG 1 CỘT -->
+                                <div class="article-header">
+                                    <div class="article-meta">
+                                        03/03/2026 &bull; Thịnh Võ Quốc
+                                    </div>
+                                    <h1 class="article-title">
+                                        AI đập đi xây lại Next.js
+                                    </h1>
+                                    
+                                        <img src="https://quocthinhvo.dev/content/images/2026/03/Capture.PNG" class="article-cover" alt="Cover">
+                                        
+                                </div>
+
+                                <!-- NỘI DUNG CHẢY TỰ NHIÊN XUỐNG DƯỚI -->
+                                <div class="article-content">
+                                    <p>Tôi vừa theo nghiên cứu thông tin của Cloudflare với dự án Vinext, và thấy rằng chúng ta đang bước sang một chương mới. AI giờ đây không chỉ dừng lại ở việc code mấy cái app hay website đơn giản, nó đang trực tiếp đập đi xây lại cả một framework. Bài này chia sẻ góc nhìn của tôi về việc AI giờ bá đạo như thế nào, còn chi tiết sâu về kĩ thuật, những điểm nổi bật của Vinext và các thông số tôi nghĩ bạn nên đọc trực tiếp bài dưới đây. </p><figure class="kg-card kg-bookmark-card kg-card-hascaption"><a class="kg-bookmark-container" href="https://blog.cloudflare.com/vinext/"><div class="kg-bookmark-content"><div class="kg-bookmark-title">How we rebuilt Next.js with AI in one week</div><div class="kg-bookmark-description">One engineer used AI to rebuild Next.js on Vite in a week. vinext builds up to 4x faster, produces 57% smaller bundles, and deploys to Cloudflare Workers with a single command.</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://quocthinhvo.dev/content/images/icon/favicon-32x32.png" alt=""><span class="kg-bookmark-author">The Cloudflare Blog</span><span class="kg-bookmark-publisher">Steve Faulkner</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://quocthinhvo.dev/content/images/thumbnail/BLOG-3194_OG.png" alt="" onerror="this.style.display = 'none'"></div></a><figcaption><p><span style="white-space: pre-wrap;">Bạn có thể nghiên cứu tại đây.</span></p></figcaption></figure><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://github.com/cloudflare/vinext"><div class="kg-bookmark-content"><div class="kg-bookmark-title">GitHub - cloudflare/vinext: Vite plugin that reimplements the Next.js API surface — deploy anywhere</div><div class="kg-bookmark-description">Vite plugin that reimplements the Next.js API surface — deploy anywhere - cloudflare/vinext</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://quocthinhvo.dev/content/images/icon/pinned-octocat-093da3e6fa40.svg" alt=""><span class="kg-bookmark-author">GitHub</span><span class="kg-bookmark-publisher">cloudflare</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://quocthinhvo.dev/content/images/thumbnail/vinext" alt="" onerror="this.style.display = 'none'"></div></a></figure><blockquote>One engineer used AI to rebuild Next.js on Vite in a week. vinext builds up to 4x faster, produces 57% smaller bundles, and deploys to Cloudflare Workers with a single command. <br><strong>The Cloudflare Blog — Steve Faulkner.</strong></blockquote><p>Đi sâu vào kỹ thuật, Next.js được xây dựng dựa trên môi trường thực thi là Node.js, cho phép nó truy cập sâu vào  các native modules như <code>fs</code> để truy cập hệ thống tệp, <code>path</code> để xử lý đường dẫn, hay module <code>crypto</code> để mã hóa. Tuy nhiên, khi đưa lên hạ tầng Edge của Cloudflare, nó lại trở thành rào cản vì V8 Isolates chỉ hỗ trợ các chuẩn Web APIs tinh gọn để đảm bảo tốc độ phản hồi nhanh. Trước đây, các giải pháp chạy Next.js trên Cloudflare thường phải sử dụng một lớp giả lập Node.js (polyfills), điều này vô tình tạo ra một gánh nặng tài nguyên, khiến kích thước gói tin bị phình to và thời gian khởi động (Cold Start) bị kéo dài đáng kể.</p><p>Cloudflare đã thay đổi cuộc chơi bằng cách dùng AI để viết ra Vinext theo ngữ cảnh (contextual rewriting). AI thực hiện các nhiệm vụ phức tạp: chuyển đổi toàn bộ hệ thống streams và buffers sang chuẩn Web Streams và Uint8Array, đồng thời viết lại các module bằng Web Crypto API. Đặc biệt, khi kết hợp với Rolldown (bundler dựa trên Rust sắp có trong Vite 8), tốc độ build production của Vinext nhanh hơn tới 4 lần và dung lượng client bundle giảm đến 57%. Điều này giúp loại bỏ hoàn toàn các lớp trung gian, cho phép Next.js chạy Native trên Workers.</p><p>Một điểm đột phá mà tôi thấy cực kỳ thông minh là Traffic-aware Pre-Rendering (TPR). Thông thường, Next.js sẽ phải render hàng ngàn trang tĩnh lúc build (SSG), làm thời gian build kéo dài. Vinext dùng AI và dữ liệu traffic thực tế từ Cloudflare để chỉ pre-render những trang thực sự có người xem (ví dụ: 200 trang chiếm 90% traffic). Những trang còn lại sẽ được render theo yêu cầu và cache lại sau. </p><p>Cách tiếp cận này cho thấy Cloudflare đang thực hiện một chiến lược: thay vì chờ đợi sự hỗ trợ từ tác giả framework, họ dùng AI để làm lại framework đó sao cho phù hợp nhất với hạ tầng của mình, trực tiếp cạnh tranh với lợi thế độc quyền của Vercel ở mảng deployment.</p><p>Đối với cộng đồng lập trình viên, sự xuất hiện của Vinext là một lời cảnh tỉnh về việc cập nhật kỹ năng trong thời đại mới. Việc dự án này được hoàn thiện chỉ bởi một kỹ sư và AI trong vòng đúng 1 tuần (với chi phí token chỉ $1,100) là minh chứng cho thấy AI đã đủ sức đảm nhận vai trò kiến trúc sư hệ thống. Điều này đòi hỏi lập trình viên phải chủ động chuyển tư duy từ việc viết code đơn thuần sang việc thiết kế kiến trúc. Khi AI đã giải phóng chúng ta khỏi code chay, giá trị cốt lõi của người làm kỹ thuật sẽ nằm ở khả năng giám sát, kiểm định và tư duy sáng tạo trong việc thiết kế những giải pháp đột phá. Khả năng hiểu rõ cách V8 Isolate hay cách Edge Runtime tối ưu hóa sẽ trở nên quan trọng hơn việc thuộc lòng các API của framework.</p><p>Sức mạnh của AI trong thời kỳ này không chỉ giúp con người làm việc nhanh hơn, mà là giúp chúng ta thực hiện được những điều trước đây vốn được coi là không khả thi do giới hạn về nguồn lực và thời gian. Vinext là một lời khẳng định rằng ranh giới giữa các nền tảng công nghệ đang dần bị xóa nhòa, mang lại sự tự do tối đa cho dev. Tương lai của phần mềm sẽ không còn bị giới hạn bởi framework, mà sẽ được định nghĩa bởi sự sáng tạo của con người.</p>
+                                </div>
+                            </article>
+                            
+                            <article class="article-block">
+                                <!-- HEADER NHỎ GỌN NẰM TRONG 1 CỘT -->
+                                <div class="article-header">
+                                    <div class="article-meta">
+                                        02/03/2026 &bull; Thịnh Võ Quốc
+                                    </div>
+                                    <h1 class="article-title">
+                                        Sự xói mòn tính mở của hệ điều hành Android và rủi ro từ sự kiểm soát tập trung
+                                    </h1>
+                                    
+                                        <img src="https://quocthinhvo.dev/content/images/2026/03/Gemini_Generated_Image_1foutm1foutm1fou.png" class="article-cover" alt="Cover">
+                                        
+                                </div>
+
+                                <!-- NỘI DUNG CHẢY TỰ NHIÊN XUỐNG DƯỚI -->
+                                <div class="article-content">
+                                    <p>Là một người luôn ủng hộ và yêu thích các giải pháp mã nguồn mở, tôi đã từng chia sẻ quan điểm của mình qua bài viết The Open Nation. Tuy nhiên, những diễn biến mới nhất xoay quanh hệ sinh thái Android khiến tôi phải viết bài này. Đây là bài viết với phong cách bài tiểu luận, khác với những bài chia sẻ tôi hay viết.  </p><figure class="kg-card kg-bookmark-card kg-card-hascaption"><a class="kg-bookmark-container" href="https://quocthinhvo.dev/the-open-nation/"><div class="kg-bookmark-content"><div class="kg-bookmark-title">The Open Nation</div><div class="kg-bookmark-description">Cũng lâu rồi tôi không viết bài trong chủ đề Góc nhìn. Lần này, tôi muốn chia sẻ vài suy nghĩ cá nhân: mã nguồn mở không chỉ là một khái niệm kỹ thuật, mà là nền tảng để một quốc gia trở nên vững mạnh về công nghệ. Chúng</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://quocthinhvo.dev/content/images/icon/favicon-36.ico" alt=""><span class="kg-bookmark-author">thinhvq's corner</span><span class="kg-bookmark-publisher">Thịnh Võ Quốc</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://quocthinhvo.dev/content/images/thumbnail/photo-1627399270231-7d36245355a9-2" alt="" onerror="this.style.display = 'none'"></div></a><figcaption><p><span style="white-space: pre-wrap;">Bạn có thể tìm hiểu quan điểm về mã nguồn mở của tôi tại đây.</span></p></figcaption></figure><p>Trong bài viết, tôi có tham khảo các nguồn dưới đây và có sử dụng Gemini để tạo hình minh hoạ cho bài viết.</p><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://developer.android.com/developer-verification"><div class="kg-bookmark-content"><div class="kg-bookmark-title">Android developer verification | Android Developers</div><div class="kg-bookmark-description">Get started building your Android apps.</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://quocthinhvo.dev/content/images/icon/favicon.svg" alt=""><span class="kg-bookmark-author">Android Developers</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://quocthinhvo.dev/content/images/thumbnail/android-developers.png" alt="" onerror="this.style.display = 'none'"></div></a></figure><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://keepandroidopen.org/"><div class="kg-bookmark-content"><div class="kg-bookmark-title">Keep Android Open</div><div class="kg-bookmark-description">Advocating for Android as a free, open platform for everyone to build apps on.</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://quocthinhvo.dev/content/images/icon/favicon-37.ico" alt=""></div></div><div class="kg-bookmark-thumbnail"><img src="https://quocthinhvo.dev/content/images/thumbnail/keepandroidopen.png" alt="" onerror="this.style.display = 'none'"></div></a></figure><p>Kể từ khi ra đời, hệ điều hành Android luôn được định vị là biểu tượng của tính mở và sự tự do, đối lập hoàn toàn với mô hình walled garden của Apple. Tính mở này không chỉ là một đặc điểm kỹ thuật mà còn là nền tảng cho sự đổi mới, cho phép người dùng toàn quyền kiểm soát thiết bị và các nhà phát triển tự do phân phối phần mềm mà không cần sự phê duyệt từ một thực thể trung tâm. Tuy nhiên, những động thái gần đây của Google thông qua <a href="https://developer.android.com/developer-verification" rel="noreferrer">"Chương trình xác minh nhà phát triển" (Android developer verification program)</a> và các rào cản kỹ thuật mới đang báo hiệu một sự chuyển dịch đáng lo ngại. Việc thắt chặt kiểm soát này không chỉ tiêu diệt hệ sinh thái mã nguồn mở mà còn tạo ra những công cụ đắc lực cho các chính phủ độc tài trong việc kiểm soát thông tin và trấn áp quyền tự do cá nhân.</p><!--members-only--><h3 id="s%E1%BB%B1-chuy%E1%BB%83n-d%E1%BB%8Bch-t%E1%BB%AB-h%E1%BB%87-sinh-th%C3%A1i-m%E1%BB%9F-sang-m%C3%B4-h%C3%ACnh-ki%E1%BB%83m-so%C3%A1t-t%E1%BA%ADp-trung">Sự chuyển dịch từ hệ sinh thái mở sang mô hình kiểm soát tập trung</h3><p>Theo các tài liệu từ chiến dịch <em>Keep Android Open</em> và các phân tích kỹ thuật, Google đang tiến tới việc yêu cầu mọi nhà phát triển ứng dụng phải đăng ký định danh chính thức, cung cấp giấy tờ tùy thân do chính phủ cấp và thanh toán phí duy trì để có thể cài đặt ứng dụng trên các thiết bị Android đã được chứng nhận (certified devices). Đáng chú ý, quy định này không chỉ áp dụng cho các ứng dụng trên Google Play Store mà còn bao trùm cả những phần mềm được phân phối độc lập qua các nền tảng như GitHub hay các kho ứng dụng mã nguồn mở như F-Droid.</p><p>Việc bắt buộc định danh và xác minh signing key tập trung tại Google đã phá vỡ nguyên tắc ẩn danh và quyền tự quyết của các nhà phát triển độc lập. Đối với cộng đồng mã nguồn mở, đây là một án tử về mặt kỹ thuật. Các nền tảng như F-Droid vốn hoạt động dựa trên triết lý bảo vệ quyền riêng tư và không thu thập dữ liệu cá nhân của nhà phát triển sẽ không thể tồn tại nếu quy định này được thực thi triệt để vào năm 2026. Khi đó, việc cài đặt các tệp tin APK từ bên ngoài (sideloading) sẽ trở nên vô cùng khó khăn hoặc bị ngăn chặn hoàn toàn dưới chiêu bài bảo mật.</p><h3 id="ng%E1%BB%A5y-bi%E1%BB%87n-v%E1%BB%81-an-ninh-v%C3%A0-s%E1%BB%B1-%C4%91%C3%A1nh-%C4%91%E1%BB%95i-quy%E1%BB%81n-ri%C3%AAng-t%C6%B0">Ngụy biện về an ninh và sự đánh đổi quyền riêng tư</h3><p>Google thường lập luận rằng việc thắt chặt kiểm soát là cần thiết để bảo vệ người dùng khỏi mã độc và các hành vi lừa đảo. Tuy nhiên, lập luận này thiếu tính thuyết phục khi nhìn vào thực tế bảo mật đa tầng hiện nay trên hệ sinh thái Android. Hệ thống Play Protect vốn đã có khả năng quét và ngăn chặn mã độc trên mọi thiết bị Android mà không cần phải triệt tiêu quyền phân phối ứng dụng tự do. Quan trọng hơn, các nhà sản xuất thiết bị gốc (OEM) từ lâu đã tự phát triển các giải pháp bảo mật độc lập và vô cùng kiên cố ở cấp độ phần cứng.</p><p>Điển hình như Samsung với nền tảng Knox hay các cơ chế bảo mật tích hợp của Xiaomi, các giải pháp này thiết lập những lớp phòng thủ từ cấp độ nhân (kernel) đến lớp ứng dụng, cho phép cô lập các tiến trình độc hại và bảo vệ tính toàn vẹn của dữ liệu người dùng một cách hiệu quả. Sự hiện diện của các nền tảng bảo mật nội tại từ phía nhà sản xuất thiết bị đã chứng minh rằng người dùng hoàn toàn có thể được bảo vệ mà không cần đến một cơ chế phê duyệt tập trung từ Google.</p><p>Việc Google cố tình bỏ qua hiệu quả của các lớp bảo mật sẵn có này để áp đặt "Chương trình xác minh nhà phát triển" chỉ càng khẳng định rằng mục tiêu thực sự không nằm ở an ninh. Đây là nỗ lực nhằm củng cố vị thế độc quyền, buộc người dùng và nhà phát triển phải phục tùng các điều khoản kinh tế và chính sách dữ liệu của họ. Sự an toàn thực sự không đến từ việc tước bỏ quyền lựa chọn của người dùng, mà đến từ một kiến trúc bảo mật minh bạch, phi tập trung và sự phối hợp giữa các tầng thực thi phần cứng của nhà sản xuất. Khi Google biến mình thành người gác cổng duy nhất, họ không làm cho hệ thống an toàn hơn mà chỉ đang làm cho quyền tự do cá nhân trở nên mỏng manh hơn trước các quyết định áp đặt từ một thực thể đơn lẻ.</p><h3 id="s%E1%BB%B1-tri%E1%BB%87t-ti%C3%AAu-%C4%91%E1%BB%99ng-l%E1%BB%B1c-%C4%91%E1%BB%95i-m%E1%BB%9Bi-v%C3%A0-di-s%E1%BA%A3n-%C4%91%C3%B3ng-g%C3%B3p-t%E1%BB%AB-c%E1%BB%99ng-%C4%91%E1%BB%93ng">Sự triệt tiêu động lực đổi mới và di sản đóng góp từ cộng đồng</h3><p>Một trong những hệ lụy nghiêm trọng nhất của chính sách thắt chặt này chính là việc chấm dứt hành trình phát triển dựa trên sự cộng tác:  yếu tố cốt lõi đã làm nên sự thành công vượt trội của Android so với các hệ điều hành đóng. Lịch sử của Android không đơn thuần được viết bởi các kỹ sư của Google, mà còn được vun đắp bởi hàng triệu nhà phát triển độc lập, các cộng đồng mã nguồn mở và những người đam mê công nghệ trên toàn cầu. Chính sự tự do trong việc tùy chỉnh và phân phối phần mềm đã biến Android từ một dự án non trẻ trở thành hệ điều hành phổ biến nhất thế giới.</p><p>Việc áp đặt quy trình xác minh danh tính và thu phí bắt buộc đã dựng lên một rào cản tài chính và pháp lý đối với các nhà phát triển cá nhân, những người làm vì sở thích hoặc những tổ chức phi lợi nhuận. Những đóng góp mang tính đột phá thường đến từ các thử nghiệm nhỏ lẻ trên những nền tảng tự do như F-Droid hay GitHub nơi mà sự sáng tạo không bị kìm kẹp bởi các quy tắc thương mại của một tập đoàn trung tâm. Khi Google độc quyền hóa quyền cho phép cài đặt ứng dụng, họ đang trực tiếp triệt tiêu không gian thử nghiệm này.</p><p>Hơn thế nữa, động thái này còn được coi là một sự phản bội đối với triết lý mã nguồn mở mà Google từng cam kết. Android đã tận dụng di sản trí thức từ cộng đồng để hoàn thiện hệ thống, nhưng khi đạt đến vị thế thống trị, tập đoàn này lại chọn cách đóng cửa để bảo vệ lợi ích kinh doanh. Việc biến Android thành một phiên bản tương tự iOS: nơi mọi hoạt động phân phối phần mềm đều phải thông qua sự kiểm soát và phê duyệt của một thực thể duy nhất sẽ làm thui chột tính đa dạng sinh học của hệ sinh thái phần mềm. Điều này không chỉ làm giảm đi khả năng cạnh tranh mà còn khiến Android mất đi bản sắc vốn có, chuyển đổi từ một nền tảng mở của nhân loại thành một sản phẩm thương mại đóng kín, nơi sự đổi mới chỉ được phép diễn ra trong khuôn khổ mà Google cho phép.</p><p>Hành trình phát triển của Android nhờ đó sẽ chuyển dịch từ một quỹ đạo tiến hóa dựa trên trí tuệ tập thể sang một mô hình tăng trưởng áp đặt từ trên xuống, nơi người dùng và nhà phát triển chỉ còn là những thực thể thụ động trong một hệ sinh thái bị kiểm soát chặt chẽ.</p><h3 id="s%E1%BB%B1-x%C3%B3i-m%C3%B2n-quy%E1%BB%81n-s%E1%BB%9F-h%E1%BB%AFu-v%C3%A0-ch%E1%BB%A7-quy%E1%BB%81n-k%E1%BB%B9-thu%E1%BA%ADt-s%E1%BB%91-c%E1%BB%A7a-ng%C6%B0%E1%BB%9Di-d%C3%B9ng">Sự xói mòn quyền sở hữu và chủ quyền kỹ thuật số của người dùng</h3><p>Việc Google thắt chặt kiểm soát phần mềm trên Android đã trực tiếp dẫn đến sự suy giảm quyền sở hữu thực sự của người dùng đối với thiết bị cá nhân. Trong kinh tế học và pháp lý truyền thống, khi một cá nhân chi trả để sở hữu một công cụ phần cứng, họ mặc nhiên có quyền định đoạt tuyệt đối đối với những gì vận hành trên đó. Tuy nhiên, bằng cách thiết lập các rào cản xác minh nhà phát triển từ xa, Google đang chuyển dịch mô hình từ "sở hữu thiết bị" sang một dạng "thuê mướn quyền sử dụng" có điều kiện.</p><p>Chủ quyền kỹ thuật số của cá nhân bị xâm phạm khi một thực thể tập trung có quyền đơn phương thu hồi khả năng cài đặt hoặc vận hành một ứng dụng. Người dùng không còn là chủ thể quản lý thiết bị, mà trở thành đối tượng chịu sự điều tiết của các thuật toán và chính sách tập đoàn. Điều này tạo ra một tiền lệ nguy hiểm: sự tự do cá nhân trong không gian số bị đặt dưới sự giám sát và cho phép của bên thứ ba, làm mất đi tính độc lập vốn là giá trị cốt lõi của người tiêu dùng trong kỷ nguyên công nghệ.</p><h3 id="r%C3%A0o-c%E1%BA%A3n-kinh-t%E1%BA%BF-v%C3%A0-s%E1%BB%B1-ph%C3%A2n-bi%E1%BB%87t-%C4%91%E1%BB%91i-x%E1%BB%AD-%C4%91%E1%BB%91i-v%E1%BB%9Bi-c%C3%A1c-nh%C3%A0-ph%C3%A1t-tri%E1%BB%83n-t%E1%BA%A1i-c%C3%A1c-qu%E1%BB%91c-gia-%C4%91ang-ph%C3%A1t-tri%E1%BB%83n">Rào cản kinh tế và sự phân biệt đối xử đối với các nhà phát triển tại các quốc gia đang phát triển</h3><p>Chính sách bắt buộc đóng phí và cung cấp định danh chính thức của Google vô hình trung tạo ra một rào cản hành chính và tài chính đáng kể, đặc biệt đối với các khu vực có thu nhập thấp hoặc các quốc gia đang phát triển. Việc yêu cầu giấy tờ tùy thân chuẩn quốc tế và các phương thức thanh toán xuyên biên giới không phải lúc nào cũng khả thi đối với mọi nhà lập trình độc lập. Điều này dẫn đến một sự phân loại nhà phát triển dựa trên nguồn lực kinh tế thay vì năng lực sáng tạo.</p><p>Những tài năng trẻ, sinh viên, hoặc các tổ chức phi lợi nhuận tại các khu vực nghèo khó sẽ bị gạt ra khỏi hệ sinh thái phát triển ứng dụng ngay từ bước đầu tiên. Hành động này không chỉ kìm hãm sự đổi mới mang tính bản địa mà còn củng cố vị thế độc quyền của các tổ chức có pháp nhân và tài chính vững mạnh từ các quốc gia phát triển. Hệ quả là một sự bất bình đẳng kỹ thuật số sâu sắc, nơi tri thức và sự sáng tạo bị giới hạn bởi khả năng chi trả và các thủ tục hành chính phức tạp, làm mất đi tính đa dạng và toàn cầu mà Android từng cam kết hướng tới.</p><h3 id="h%E1%BB%87-l%E1%BB%A5y-%C4%91%E1%BB%91i-v%E1%BB%9Bi-v%C3%B2ng-%C4%91%E1%BB%9Di-thi%E1%BA%BFt-b%E1%BB%8B-v%C3%A0-m%E1%BB%A5c-ti%C3%AAu-ph%C3%A1t-tri%E1%BB%83n-b%E1%BB%81n-v%E1%BB%AFng">Hệ lụy đối với vòng đời thiết bị và mục tiêu phát triển bền vững</h3><p>Trên phương diện môi trường, việc đóng kín hệ sinh thái phần mềm sẽ trực tiếp gây ra những hệ lụy tiêu cực đối với mục tiêu phát triển bền vững. Từ lâu, cộng đồng Android đã duy trì và kéo dài vòng đời của các thiết bị cũ: vốn không còn được nhà sản xuất hỗ trợ cập nhật chính thức thông qua các bản ROM tùy chỉnh hoặc các ứng dụng tối ưu hóa từ các nguồn độc lập. Đây là một hình thức tái sinh phần cứng, giúp giảm thiểu đáng kể lượng rác thải điện tử thải ra môi trường mỗi năm.</p><p>Khi Google ngăn chặn việc cài đặt phần mềm không qua xác minh tập trung, những thiết bị cũ sẽ nhanh chóng trở nên vô dụng khi không thể tiếp cận các ứng dụng mới do rào cản kỹ thuật. Hành động này vô hình trung thúc đẩy chu trình lỗi thời có kế hoạch (planned obsolescence), ép buộc người dùng phải đào thải thiết bị vẫn còn khả năng hoạt động tốt để mua sắm phần cứng mới. Điều này đi ngược lại hoàn toàn với xu hướng toàn cầu về quyền tự sửa chữa (Right to Repair) và nỗ lực bảo vệ môi trường, biến các tập đoàn công nghệ thành tác nhân gia tăng áp lực lên tài nguyên thiên nhiên và hệ sinh thái toàn cầu.</p><h3 id="nguy-c%C6%A1-ki%E1%BB%83m-so%C3%A1t-th%C3%B4ng-tin-t%E1%BA%A1i-c%C3%A1c-ch%C3%ADnh-ph%E1%BB%A7-%C4%91%E1%BB%99c-t%C3%A0i">Nguy cơ kiểm soát thông tin tại các chính phủ độc tài</h3><p>Điểm nguy hiểm nhất trong chiến lược đóng cửa Android chính là việc tạo ra một điểm thắt nút (choke point) khổng lồ cho sự kiểm duyệt. Khi mọi ứng dụng và nhà phát triển đều phải qua sự xác minh tập trung của Google, các chính phủ độc tài sẽ có một mục tiêu duy nhất và hiệu quả để gây áp lực.</p><p>Thứ nhất, việc gắn chặt danh tính nhà phát triển với các ứng dụng khiến các cá nhân viết phần mềm chống kiểm duyệt, VPN hoặc các ứng dụng tin nhắn mã hóa trở nên dễ bị tổn thương trước sự truy quét của chính quyền. Các chính phủ có thể yêu cầu Google cung cấp thông tin định danh của các nhà phát triển này hoặc ép buộc họ phải gỡ bỏ các tính năng bảo mật dưới danh nghĩa tuân thủ luật pháp địa phương.</p><p>Thứ hai, khi quyền cài đặt ứng dụng bị kiểm soát bởi một thực thể trung tâm, các chính phủ độc tài có thể cưỡng chế Google phải chặn các ứng dụng truyền thông độc lập hoặc các công cụ liên lạc của các tổ chức dân sự. Trong một hệ sinh thái mở, người dùng có thể dễ dàng tìm đến các nguồn phân phối thay thế để vượt qua sự kiểm duyệt. Nhưng trong một hệ sinh thái đóng, nơi thiết bị chỉ chấp nhận phần mềm từ "nhà phát triển được xác minh" bởi Google, sự kiểm duyệt sẽ trở nên tuyệt đối. Điều này biến chiếc điện thoại thông minh từ công cụ giải phóng thông tin trở thành một thiết bị giám sát và kiểm soát được nhà nước bảo trợ.</p><h3 id="k%E1%BA%BFt-lu%E1%BA%ADn">Kết luận</h3><p>Việc đóng cửa hệ sinh thái Android là một bước lùi nghiêm trọng đối với quyền tự do kỹ thuật số toàn cầu. Nó không chỉ phá hủy thành quả của cộng đồng mã nguồn mở mà còn tạo tiền lệ nguy hiểm về việc tập trung quyền lực vào tay một tập đoàn duy nhất. Đối với người dân sống dưới các chế độ độc tài, tính mở của Android không chỉ là một tính năng kỹ thuật, mà là một phương tiện để tiếp cận thông tin trung thực và duy trì sự an toàn cá nhân. Việc Google từ bỏ nguyên tắc mở của Android không chỉ là một quyết định kinh doanh sai lầm mà còn là một hành động thiếu trách nhiệm đối với quyền con người trong kỷ nguyên số. Để bảo vệ tương lai của một internet tự do, cộng đồng quốc tế và các cơ quan quản lý cần phải ngăn chặn xu hướng độc quyền này, duy trì quyền được cài đặt phần mềm tự do của người dùng trên chính thiết bị mà họ sở hữu.</p><p><a href="http://www.youtube.com/watch?v=5MZfGq5F1NU" rel="noopener"></a></p><p>Trước ngưỡng cửa của những thay đổi mang tính bước ngoặt dự kiến thực thi vào năm 2026, chúng ta đang đứng trước một lựa chọn mang tính quyết định: chấp nhận sự kiểm soát áp đặt hay kiên trì bảo vệ quyền tự do kỹ thuật số. Lịch sử công nghệ đã chứng minh rằng những thay đổi tích cực không bao giờ đến từ sự im lặng, mà từ nỗ lực tập thể của cộng đồng những người sử dụng và phát triển có trách nhiệm. Việc phản đối kế hoạch đóng cửa Android của Google không chỉ là bảo vệ một hệ điều hành, mà là bảo vệ quyền tự sở hữu, tính đa dạng của tri thức và sự an toàn của những cá nhân yếu thế trước sự kiểm soát thông tin toàn cầu.</p><p>Tôi kêu gọi mỗi độc giả, những người trân trọng giá trị của mã nguồn mở và quyền tự quyết công nghệ, hãy cùng đồng hành trong chiến dịch kiến nghị này. Chúng ta cần sự hiện diện của tiếng nói cộng đồng để gửi đi một thông điệp đanh thép tới Google và các cơ quan quản lý viễn thông.</p><p>Quý vị có thể tham gia đóng góp thông qua các phương thức cụ thể sau:</p><ol><li><strong>Tham gia ký tên vào bản kiến nghị chung</strong> tại nền tảng <a href="https://keepandroidopen.org/" rel="noopener">KeepAndroidOpen.org</a>, nơi quy tụ sự ủng hộ của hơn 40 tổ chức quốc tế vì quyền kỹ thuật số.</li><li><strong>Lan tỏa thông tin và phản biện các lập luận thiếu căn cứ về an ninh</strong>, nhằm giúp cộng đồng hiểu rõ bản chất của sự đánh đổi quyền riêng tư mà Google đang thực hiện.</li></ol><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://quocthinhvo.dev/content/images/2026/03/image-1.png" class="kg-image" alt="" loading="eager" width="1365" height="774"  sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Tôi ký tên phải dùng VPN để ký vì trang này bị chặn ở Việt Nam. hãy tưởng tượng bạn không còn VPN để sử dụng nữa thì sao ?</span></figcaption></figure><p>Phản kháng ôn hòa là cách duy nhất mà người dùng sở hữu để đối trọng với sức mạnh của các tập đoàn xuyên quốc gia. Hãy cùng nhau hành động ngay hôm nay để đảm bảo rằng Android vẫn sẽ là một nền tảng của sự tự do, minh bạch và là tài sản chung của nhân loại, thay vì trở thành một công cụ kiểm soát khép kín. Tương lai của một thế giới kỹ thuật số mở đang nằm trong tay của chính chúng ta.</p>
+                                </div>
+                            </article>
+                            
+                            <article class="article-block">
+                                <!-- HEADER NHỎ GỌN NẰM TRONG 1 CỘT -->
+                                <div class="article-header">
+                                    <div class="article-meta">
+                                        01/03/2026 &bull; Thịnh Võ Quốc
+                                    </div>
+                                    <h1 class="article-title">
+                                        Câu chuyện của AI và COBOL
+                                    </h1>
+                                    
+                                        <img src="https://quocthinhvo.dev/content/images/2026/03/cobol-output.png" class="article-cover" alt="Cover">
+                                        
+                                </div>
+
+                                <!-- NỘI DUNG CHẢY TỰ NHIÊN XUỐNG DƯỚI -->
+                                <div class="article-content">
+                                    <p>Hồi Tết tôi có lướt thấy tin từ Anthropic về việc mô hình Claude của họ bắt đầu tham gia sâu vào việc bảo trì và hiện đại hóa mã nguồn COBOL. Đây là một tin tức thực sự quan trọng đối với giới công nghệ, bởi COBOL là hệ thống huyết mạch đang vận hành nền tài chính toàn cầu. Tôi đã định viết bài này sớm hơn nhưng kẹt ăn tết. Nếu bạn chưa đọc qua bài đó, có thể đọc nó tại đây: </p><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://claude.com/blog/how-ai-helps-break-cost-barrier-cobol-modernization"><div class="kg-bookmark-content"><div class="kg-bookmark-title">How AI helps break the cost barrier to COBOL modernization | Claude</div><div class="kg-bookmark-description">The economics of COBOL modernization have shifted. AI makes the economics work by automating what used to require armies of consultants.</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://quocthinhvo.dev/content/images/icon/689f4a9aff1f63fde75cf733_favicon.png" alt=""><span class="kg-bookmark-author">Claude</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://quocthinhvo.dev/content/images/thumbnail/699ca2651dced743de2c747f_og_how-ai-helps-break-cost-barrier-cobol-modernization.jpg" alt="" onerror="this.style.display = 'none'"></div></a></figure><p>Với nhiều anh em dev, COBOL nghe như một cái tên từ thời tiền sử, nhưng thực tế nó lại đang gánh vác cả nền tài chính toàn cầu. Dù đã hơn 60 tuổi, nhưng khoảng 95% các lần bạn quẹt thẻ ATM hay các giao dịch ngân hàng (core-banking) vẫn đang chạy trên những dòng code này. Ước tính có tới 800 tỷ dòng code COBOL đang vận hành. Nếu COBOL ngưng chạy, thế giới sẽ không thể rút tiền hay thanh toán bất cứ thứ gì. </p><p>Độ phức tạp của COBOL nằm ở chỗ nó cực kỳ cứng nhắc và thiếu cấu trúc hiện đại (ví dụ như function, object). Một ví dụ điển hình là quy tắc 80 cột. Bạn chỉ cần gõ lùi vào một dấu cách hay viết quá cột thứ 72 là chương trình lỗi. Kinh khủng hơn, COBOL không có các module hay thư viện tách biệt như bây giờ. Một thay đổi nhỏ ở dòng code số 1.000 có thể làm sập một tính năng ở dòng số 1.000.000. Đó là lý do tại sao các dự án hiện đại hóa COBOL bằng sức người thường có tỉ lệ thất bại cao</p><p>Để ví dụ cho bạn sự khủng khiếp của code COBOL, tôi sẽ ví dụ về tính toán số dư tài khoản kèm lãi suất (code này tôi kêu Claude viết chứ bản thân tôi cũng không biết COBOL)</p><pre><code>IDENTIFICATION DIVISION.
+       PROGRAM-ID. TINH-LAI-SUAT.
+
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01  KHACH-HANG.
+           05 HO-TEN           PIC X(30) VALUE 'NGUYEN VAN A'.
+           05 SO-DU            PIC 9(07)V99 VALUE 1500.50.
+           05 LAI-SUAT         PIC 9(02)V99 VALUE 05.25.
+       01  KET-QUA.
+           05 TIEN-LAI         PIC 9(07)V99.
+           05 TONG-CONG        PIC 9(07)V99.
+       01  BIEN-DEM            PIC 9(02) VALUE 01.
+
+       PROCEDURE DIVISION.
+       BEGIN-CALC.
+           DISPLAY "KHACH HANG: " HO-TEN.
+           
+           PERFORM CALCULATE-LOGIC 12 TIMES.
+           
+           STOP RUN.
+
+       CALCULATE-LOGIC.
+           COMPUTE TIEN-LAI = SO-DU * (LAI-SUAT / 100 / 12).
+           ADD TIEN-LAI TO SO-DU.
+           DISPLAY "THANG " BIEN-DEM " - SO DU: " SO-DU.
+           ADD 1 TO BIEN-DEM.</code></pre><p>Đoạn này nếu code trong Python tôi nghĩ nó sẽ tầm 5 dòng thôi. Bao nhiêu đây bạn cũng đã có thể hiểu được vì sao rất ít Dev hiện nay biết COBOL, nói gì tới maintain hệ thống COBOL.</p><p>Thực tế, quyền kiểm soát di sản khổng lồ này đang nằm trong tay hai thế lực chính. Một bên là các nhà sản xuất phần cứng như IBM  đơn vị cung cấp các máy chủ Mainframe, môi trường duy nhất mà COBOL có thể vận hành ổn định. Bên còn lại là các đơn vị cung cấp dịch vụ outsource lớn như Infosys hay tại Việt Nam là FPT. Đội ngũ này sở hữu những chuyên gia COBOL lâu năm, những người hiểu rõ từng chi tiết của hệ thống. Tuy nhiên, thách thức lớn nhất hiện nay là lực lượng nhân sự này đang dần nghỉ hưu, trong khi các lập trình viên trẻ hầu như không còn mặn mà với việc học một ngôn ngữ có cấu trúc lỗi thời. Điều này dẫn đến một cuộc khủng hoảng nhân sự, buộc các ngân hàng phải chi trả mức lương rất cao để duy trì những chuyên gia hiếm hoi còn sót lại.</p><p>Nhiều người đặt câu hỏi tại sao không chuyển đổi toàn bộ sang Java hay Python. Vấn đề nằm ở độ phức tạp cực kỳ lớn của COBOL. Đây là ngôn ngữ thiếu các cấu trúc hiện đại, không có module tách biệt thiếu tài liệu hướng dẫn đi kèm. Mọi logic nghiệp vụ được bồi đắp qua hàng thập kỷ đan xen vào nhau chặt chẽ, dẫn đến việc chỉ cần một thay đổi nhỏ cũng có thể gây ra lỗi hệ thống nghiêm trọng. Minh chứng điển hình là Ngân hàng Commonwealth Úc (CBA) đã phải mất 5 năm và chi ra hơn 1 tỷ USD chỉ để chuyển đổi hệ thống từ COBOL sang nền tảng mới.  </p><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://www.forbes.com/sites/sap/2011/08/22/commonwealth-bank-doubles-down-on-core-transformation/"><div class="kg-bookmark-content"><div class="kg-bookmark-title">Commonwealth Bank Doubles Down on Core Transformation</div><div class="kg-bookmark-description">(Image by AFP/Getty Images via @daylife) Constrained by&nbsp;50-year-old systems and confronted with&nbsp;an imminent&nbsp;wave of untraditional competitors, Australia’s Commonwealth Bank has reached the halfway point in its sweeping $1.1-billion transformation aimed at enhancing customer experiences and creating more tech-driven products and services. Three and a half years ago, Commonwealth—which just reported record annual [...]</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://quocthinhvo.dev/content/images/icon/144X144-F.png" alt=""><span class="kg-bookmark-author">Forbes</span><span class="kg-bookmark-publisher">Bob Evans</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://quocthinhvo.dev/content/images/thumbnail/pt_1194_2270_o.jpg" alt="" onerror="this.style.display = 'none'"></div></a></figure><p>Đây là lúc AI như Claude thể hiện vai trò của mình. Với khả năng xử lý ngữ cảnh lớn, AI có thể phân tích toàn bộ cấu trúc hệ thống, tự động hiểu các quy tắc nghiệp vụ ngầm định và chuyển đổi chúng sang kiến trúc hiện đại. Theo báo cáo của Anthropic, AI giúp giảm tới 80% thời gian và chi phí cho giai đoạn phân tích hệ thống. Điều này trực tiếp đe dọa đến mô hình kinh doanh thâm dụng nhân công của các công ty outsource lớn. Lâu nay, các dự án bảo trì hệ thống cũ kéo dài nhiều năm là nguồn thu ổn định nhờ tính phí theo giờ công của lập trình viên. Khi AI có thể xử lý công việc đó trong vài tuần, luật chơi sẽ thay đổi hoàn toàn, buộc các doanh nghiệp như IBM hay FPT phải thay đổi chiến lược để không bị đào thải. Những biến động đó đã xuất hiện ngay lập tức và thể hiện qua giá trị cổ phiếu của IBM và FPT.</p><figure class="kg-card kg-image-card"><img src="https://quocthinhvo.dev/content/images/2026/03/image.png" class="kg-image" alt="" loading="eager" width="801" height="734"  sizes="(min-width: 720px) 720px"></figure><ul><li><a href="https://tuoitre.vn/vi-sao-khoi-ngoai-dot-ngot-ban-rong-2-589-ti-dong-co-phieu-fpt-chi-sau-2-phien-20260225103135984.htm " rel="noreferrer">Phía FPT thì bị khối ngoại bán tháo cổ phiếu</a>. </li><li><a href="https://www.reuters.com/business/ibm-posts-steepest-daily-drop-since-2000-after-anthropic-says-ai-can-modernize-2026-02-24/" rel="noreferrer">Cổ phiếu IBM giảm mạnh nhất trong một ngày kể từ năm 2000.</a></li></ul><p>Đối với những dev như tôi, sự phát triển này mang lại cả sự lo lắng lẫn sự phấn khích. Lo lắng vì những kỹ năng mà chúng ta nghĩ là khó thay thế đang dần bị AI chinh phục. Nhưng thú vị là ở chỗ, chúng ta đang chứng kiến AI giải quyết những bài toán hóc búa nhất. Thay vì chỉ viết mã, vai trò của lập trình viên sẽ chuyển dịch sang việc giám sát và điều phối AI để quản trị những hệ thống phức tạp hơn. Việc thích nghi với sự thay đổi này không còn là lựa chọn, mà là yêu cầu bắt buộc để tồn tại trong thời đại công nghệ mới.</p>
+                                </div>
+                            </article>
+                            
+                    </main>
+                    
+
+                        <!-- TRANG CẢM ƠN ÁP CHÓT -->
+                        <div class="thank-you-page">
+                            <div class="thank-you-content">
+                                <h1>Cảm ơn bạn đã đọc</h1>
+                                <p>Chào mừng bạn đến với blog của mình! Mình là Võ Quốc Thịnh, coder trẻ và sáng lập của
+                                    TENSORACT CO.,LTD – một startup công nghệ ra đời từ năm 2022.</p>
+                                <p>Trước đây, viết lách không phải thế mạnh của mình, nên mình cũng khá ngại chia sẻ.
+                                    Nhưng giờ có AI hỗ trợ, mình tự tin hơn trong việc viết và truyền tải câu chuyện của
+                                    mình. Là một founder, mình nhận ra rằng nói và viết về công ty, sản phẩm không chỉ
+                                    giúp mọi người hiểu hơn về những gì mình đang làm, mà còn là một cách marketing miễn
+                                    phí đầy hiệu quả. Quan trọng hơn, nó còn giúp mình hệ thống lại suy nghĩ, chia sẻ
+                                    kinh nghiệm, và kết nối với nhiều người có cùng đam mê.</p>
+                                <p>Nhiều người chọn TikTok để kể câu chuyện của mình. Mình thì chọn blog. Vì mình thích
+                                    sự chậm rãi của chữ nghĩa nơi mình có thể suy ngẫm, diễn đạt sâu sắc hơn, thay vì
+                                    phải chạy theo nhịp điệu nhanh và xu hướng của mạng xã hội. Viết cũng giúp mình rèn
+                                    luyện tư duy rõ ràng, điều mà mình tin là cực kỳ quan trọng với một người làm công
+                                    nghệ.</p>
+                                <p>Mình sẽ viết về hành trình xây dựng startup, những bài học rút ra, công nghệ mình
+                                    đang làm, và cả những góc nhìn cá nhân về ngành.</p>
+                                <p style="text-align: center; font-weight: bold; margin-top: 25px; font-size: 1.35rem;">
+                                    Cảm ơn bạn đã đọc ấn phẩm này, hy vọng bạn sẽ tìm thấy những điều thú vị!</p>
+                            </div>
+
+                            <div class="subscribe-box">
+                                <h2>Đừng bỏ lỡ những bài viết mới nhất!</h2>
+                                <p>Hãy truy cập ngay vào trang chủ <strong>quocthinhvo.dev</strong> và đăng ký làm thành
+                                    viên để nhận email thông báo tự động mỗi khi có bài viết mới nhé!</p>
+                            </div>
+                        </div>
+
+</body>
+
+</html>
