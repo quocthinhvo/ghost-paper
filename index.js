@@ -3,6 +3,7 @@ const GhostContentAPI = require('@tryghost/content-api');
 const GhostAdminAPI = require('@tryghost/admin-api');
 const puppeteer = require('puppeteer');
 const ejs = require('ejs');
+const Epub = require('epub-gen');
 const fs = require('fs');
 const path = require('path');
 const { startOfMonth, endOfMonth, startOfQuarter, endOfQuarter, startOfYear, endOfYear, subMonths, format } = require('date-fns');
@@ -195,8 +196,33 @@ async function main() {
 
     await browser.close();
     
+    // Generate EPUB
+    const outEpubPath = path.join(__dirname, `tong-hop-bai-viet-${fileNamePrefix}.epub`);
+    console.log("Starting EPUB Generation...");
+    
+    const epubOptions = {
+        title: `Tổng hợp bài viết ${periodName}`,
+        author: posts.length > 0 && posts[0].primary_author ? posts[0].primary_author.name : "Ghost Paper",
+        publisher: "Ghost Paper",
+        cover: bestCoverImage || undefined,
+        content: templateData.posts.map(post => ({
+            title: post.title,
+            author: post.author,
+            // Include title at the top of the chapter data just in case the ereader requires it
+            data: `<h2>${post.title}</h2>${post.html}`
+        }))
+    };
+
+    try {
+        await new Epub(epubOptions, outEpubPath).promise;
+        console.log(`SUCCESS! Generated EPUB: ${outEpubPath}`);
+    } catch (epubErr) {
+        console.error("Error generating EPUB:", epubErr);
+    }
+
     console.log(`\n======================================================`);
     console.log(`SUCCESS! Generated PDF: ${outPdfPath}`);
+    console.log(`SUCCESS! Generated EPUB: ${outEpubPath}`);
     console.log(`======================================================\n`);
 }
 
